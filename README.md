@@ -34,7 +34,7 @@ Dashboard completo para **Grafana (v11 - v13+)** diseñado para monitorizar fire
 ## ⚙️ Configuración y Despliegue
 
 1. **Subir los scripts:** Copia los archivos de `plugins/` a `/usr/local/bin/` en pfSense y asigna permisos de ejecución (`chmod 755`).
-2. **Configurar Telegraf:** Añade la configuración de entrada para los scripts y los logs de `pfBlockerNG` (`dnsbl.log` e `ip_block.log`) en la sección *Additional configuration for Telegraf* (disponible en `telegraf/telegraf_additional.conf`). Recuerda poner Telegraf Output a influxDB, y en influxDB server la ip de donde tienes alojado VictoriaMetrics y el puerto 8428 (por defecto) http://192.168.100.60:8428 , y un nombre a la base de datos.
+2. **Configurar Telegraf:** Añade la configuración de entrada para los scripts y los logs de `pfBlockerNG` (`dnsbl.log` e `ip_block.log`) en la sección *Additional configuration for Telegraf* (disponible en `telegraf/telegraf_additional.conf`). Recuerda poner Telegraf Output a influxDB, y en influxDB server la ip de donde tienes alojado VictoriaMetrics y el puerto 8428 (por defecto) (http://<IP_VICTORIAMETRICS>:8428) , y un nombre a la base de datos.
 3. En Grafana, ve a **Dashboards > New > Import** y sube el archivo `.json`.
 4. Selecciona tu fuente de datos (**VictoriaMetrics** o **Prometheus**).
 5. **Ajusta tus interfaces de red (Importante):**
