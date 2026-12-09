@@ -34,7 +34,7 @@ Dashboard completo para **Grafana (v11 - v13+)** diseñado para monitorizar fire
 ## ⚙️ Configuración y Despliegue
 
 1. **Subir los scripts:** Copia los archivos de `plugins/` a `/usr/local/bin/` en pfSense y asigna permisos de ejecución (`chmod 755`).
-2. **Configurar Telegraf:** Añade la configuración de entrada para los scripts y los logs de `pfBlockerNG` (`dnsbl.log` e `ip_block.log`) en la sección *Additional configuration for Telegraf* (disponible en `telegraf/telegraf_additional.conf`).
+2. **Configurar Telegraf:** Añade la configuración de entrada para los scripts y los logs de `pfBlockerNG` (`dnsbl.log` e `ip_block.log`) en la sección *Additional configuration for Telegraf* (disponible en `telegraf/telegraf_additional.conf`). Recuerda poner Telegraf Output a influxDB, y en influxDB server la ip de donde tienes alojado VictoriaMetrics y el puerto 8428 (por defecto) http://192.168.100.60:8428 , y un nombre a la base de datos.
 3. En Grafana, ve a **Dashboards > New > Import** y sube el archivo `.json`.
 4. Selecciona tu fuente de datos (**VictoriaMetrics** o **Prometheus**).
 5. **Ajusta tus interfaces de red (Importante):**
@@ -45,5 +45,7 @@ Dashboard completo para **Grafana (v11 - v13+)** diseñado para monitorizar fire
 ## 📄 Licencia y Uso Comercial
 Distribuido bajo un modelo de **Licencia Dual** (ver archivo `LICENSE`):
 
-* **Uso Comunitario / No Comercial (`CC BY-NC-SA 4.0`):** Gratuito para uso personal, educativo o interno sin ánimo de lucro. Si modificas o redistribuyes este dashboard, debes mantener la atribución tanto al proyecto original de [VictorRobellini](https://github.com/VictorRobellini/pfSense-Dashboard) como a esta adaptación (*"Basado en el trabajo de [Tu Alias]"*).
-* **Uso Comercial:** Para integrar este dashboard en productos comerciales o servicios gestionados (MSP) a terceros, contacta con el autor en **[tu_email@ejemplo.com]** para acordar una licencia comercial.
+
+* **Uso Comunitario / No Comercial (`CC BY-NC-SA 4.0`):** Gratuito para uso personal, educativo o interno sin ánimo de lucro. Cualquier modificación o redistribución debe reconocer la autoría original (*"Basado en el trabajo de ChejovSuzdal - agr.suzdal@gmail.com"*) e indicar los cambios realizados.
+* **Uso Comercial:** Si deseas utilizar esta herramienta con fines comerciales, integrarla en productos de pago o emplearla en servicios gestionados (MSP) o consultoría a terceros, contacta con el autor en **[agr.suzdal@gmail.com]** para acordar una licencia comercial.
+
